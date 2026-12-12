@@ -81,20 +81,21 @@ header nav a{color:inherit;text-decoration:none;font-size:15px}
 .marq span{margin:0 22px}
 @keyframes mq{to{transform:translateX(50%)}}
 
-/* detail scroll story */
-.story{height:300vh;position:relative;background:#0f0d0c;color:#f4ece2}
-.story .pin{position:sticky;top:0;height:100svh;overflow:hidden}
-.story .pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 22%}
-.story .shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,#000c)}
-.story .cap{position:absolute;inset:auto 0 0;padding:0 22px 110px;text-align:center}
-.story .cap h2{font-size:clamp(30px,8vw,48px)}
-.story .cap p{margin:8px auto 0;max-width:30em;color:#e9dfd2}
-.story .step{position:absolute;inset:auto 0 0;padding:0 22px 110px;text-align:center;opacity:0;transform:translateY(20px);transition:.5s}
-.story .step.on{opacity:1;transform:none}
-.story .prog{position:absolute;top:80px;left:50%;translate:-50% 0;display:flex;gap:6px}
-.story .prog i{width:26px;height:3px;border-radius:2px;background:#fff3}
-.story .prog i.on{background:#fff}
-
+/* ring gallery */
+.ring{background:#0f0d0c;color:#f4ece2;padding:56px 0 40px;overflow:hidden}
+.rhead{text-align:center;padding:0 18px}
+.rhead p{margin:0;font:12px var(--logo);letter-spacing:.4em;color:var(--sand)}
+.rhead h2{font-size:clamp(32px,8vw,50px);margin:6px 0}
+.rhead span{font-size:14px;color:#bfb2a3}
+.rstage{position:relative;height:clamp(330px,80vw,520px);margin-top:26px;perspective:900px;touch-action:pan-y;user-select:none;cursor:grab}
+.rstage:active{cursor:grabbing}
+.rc{position:absolute;top:50%;left:50%;width:clamp(130px,36vw,210px);aspect-ratio:3/4.4;border-radius:14px;overflow:hidden;will-change:transform;box-shadow:0 20px 40px -18px #000;background:#222}
+.rc img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000b)}
+.rc span{position:absolute;bottom:10px;right:12px;left:12px;z-index:1;font-size:13px;font-weight:500}
+.rname{text-align:center;margin-top:18px;min-height:52px}
+.rname b{display:block;font:500 24px var(--disp)}
+.rname span{color:var(--sand);font-size:15px}
 /* campaign */
 .camp{position:relative;min-height:92svh;overflow:hidden;display:flex;align-items:flex-end;color:#fff;background:#3b2a1d}
 .camp img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
@@ -296,7 +297,7 @@ details td,details th{border-bottom:1px solid var(--line);padding:6px;text-align
     <button class="ib" id="hBag" aria-label="الحقيبة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="bc1"></span></button>
     <button class="ib" id="hFav" aria-label="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="badge" id="fc1"></span></button>
   </div>
-  <nav><a href="#shop">المتجر</a><a href="#detail">الحرفة</a><a href="#size">مقاسك</a><a href="#how">طريقة الطلب</a><a href="#" data-chat>اسألي سولي</a></nav>
+  <nav><a href="#shop">المتجر</a><a href="#detail">المجموعة</a><a href="#size">مقاسك</a><a href="#how">طريقة الطلب</a><a href="#" data-chat>اسألي سولي</a></nav>
   <a class="logo" href="#top">SOLÈ<small>CLOSET · DOHA</small></a>
 </header>
 
@@ -324,16 +325,11 @@ details td,details th{border-bottom:1px solid var(--line);padding:6px;text-align
 
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
 
-<!-- 2. detail story -->
-<section class="story" id="detail" aria-label="تفاصيل الحرفة">
-  <div class="pin">
-    <img id="stImg" data-img="c27_rosegold" alt="عباية سوداء بتطريز ورود عنابية وأوراق ذهبية وأزرار ذهبية">
-    <div class="shade"></div>
-    <div class="prog" id="stProg"><i></i><i></i><i></i></div>
-    <div class="step" data-s="0"><h2>كل قطعة لها حكاية</h2><p>انزلي بهدوء، وخلّي التفاصيل تقرّب لك</p></div>
-    <div class="step" data-s="1"><h2>تطريز ورد وذهب</h2><p>غرز عنابية وأوراق ذهبية مرسومة على الصدر بخيط لامع</p></div>
-    <div class="step" data-s="2"><h2>أزرار ذهبية وحواف مُحددة</h2><p>تفاصيل صغيرة تخلي العباية تبان فخمة من بعيد ومن قريب <br><button class="btn" style="margin-top:14px;background:#f4ece2;color:#121010" data-open="rose">اطلبيها الحين</button></p></div>
-  </div>
+<!-- 2. ring gallery -->
+<section class="ring" id="detail" aria-label="المجموعة كاملة">
+  <div class="rhead"><p>THE COLLECTION</p><h2>المجموعة كاملة</h2><span>اسحبي يمين ويسار، واضغطي على أي عباية تفتح لك</span></div>
+  <div class="rstage" id="rstage"></div>
+  <div class="rname"><b id="rName"></b><span id="rPrice"></span></div>
 </section>
 
 <!-- 3. campaign -->
@@ -528,19 +524,42 @@ layout();
 
 $('#mq').innerHTML=Array(2).fill(['شحن لكل دول العالم','الطلب يوصل المتجر على واتساب مباشرة','اسألي سولي عن المقاس والقماش','تصاميم مطرزة من الدوحة']).flat().map(t=>`<span>${t}</span><span>✦</span>`).join('');
 
-/* ---------- detail story ---------- */
-const story=$('#detail'),stImg=$('#stImg'),steps=[...story.querySelectorAll('.step')],prog=[...$('#stProg').children];
-function storyTick(){
- const r=story.getBoundingClientRect();const t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
- stImg.style.transform=`scale(${1+t*1.5}) translateY(${t*6}%)`;
- const s=t<0.3?0:t<0.66?1:2;
- steps.forEach((e,i)=>e.classList.toggle('on',i===s));prog.forEach((e,i)=>e.classList.toggle('on',i<=s));
+/* ---------- ring gallery ---------- */
+const rst=$('#rstage'),RG=P.map(p=>({p,im:p.imgs[p.imgs.length>1&&p.ai.includes(0)?1:0]}));
+rst.innerHTML=RG.map(r=>`<div class="rc" data-id="${r.p.id}"><img src="${src(r.im)}" alt="${r.p.n}" loading="lazy"><span>${r.p.n}</span></div>`).join('');
+const rcs=[...rst.children];let rpos=0,rvel=0,rdrag=null,rlast=0,rmoved=0,rIdle=0;
+function ringDraw(){
+ const W=rst.clientWidth,H=rst.clientHeight,n=RG.length,cw=rcs[0].offsetWidth,ch=rcs[0].offsetHeight;
+ const vis=Math.max(5,Math.min(9,Math.round(W/cw*1.25)));const gap=W/(vis-1);
+ let best=0,bd=1e9;
+ rcs.forEach((el,i)=>{
+  let o=((i-rpos)%n+n)%n;if(o>n/2)o-=n;
+  const t=o/((vis-1)/2);const a=Math.abs(t);
+  if(a>1.35){el.style.visibility='hidden';return}el.style.visibility='';
+  const s=0.72+0.42*t*t;
+  const x=-o*gap*(0.92+0.12*a);
+  const y=-14*t*t;
+  el.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y}px,${-a*40}px) rotateY(${t*38}deg) scale(${s})`;
+  el.style.zIndex=Math.round(a*100);
+  el.style.opacity=a>1.1?Math.max(0,1-(a-1.1)*4):1;
+  if(Math.abs(o)<bd){bd=Math.abs(o);best=i}
+ });
+ const p=RG[best].p;$('#rName').textContent=p.n;$('#rPrice').textContent=qar(p.p);
 }
+function ringLoop(){
+ if(rdrag===null){rpos+=rvel;rvel*=0.93;if(Math.abs(rvel)<0.002){rvel=0;rIdle++;const target=Math.round(rpos);rpos+=(target-rpos)*0.08;if(rIdle>240&&document.visibilityState==='visible'){rvel=0.045;rIdle=0}}else rIdle=0}
+ ringDraw();requestAnimationFrame(ringLoop);
+}
+rst.addEventListener('pointerdown',e=>{rdrag=e.clientX;rlast=e.clientX;rmoved=0;rvel=0;rst.setPointerCapture(e.pointerId)});
+rst.addEventListener('pointermove',e=>{if(rdrag===null)return;const d=e.clientX-rlast;rlast=e.clientX;rmoved+=Math.abs(d);const k=1/(rst.clientWidth/7);rpos+=d*k;rvel=d*k});
+const rEnd=e=>{if(rdrag===null)return;rdrag=null;if(rmoved<6){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.rc');if(el)openProduct(el.dataset.id)}};
+rst.addEventListener('pointerup',rEnd);rst.addEventListener('pointercancel',()=>{rdrag=null});
+rst.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();rvel=e.deltaX*-0.002}},{passive:false});
+requestAnimationFrame(ringLoop);
 /* campaign parallax + header */
 const camp=$('#campImg');
 function onScroll(){
- $('#hdr').classList.toggle('solid',window.scrollY>innerHeight*0.85&&!(story.getBoundingClientRect().top<=0&&story.getBoundingClientRect().bottom>innerHeight));
- storyTick();
+ $('#hdr').classList.toggle('solid',window.scrollY>innerHeight*0.85);
  const cr=camp.parentElement.getBoundingClientRect();if(cr.top<innerHeight&&cr.bottom>0)camp.style.transform=`translateY(${(cr.top/innerHeight)*-6}%)`;
 }
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
